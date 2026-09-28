@@ -26,7 +26,22 @@ const modalTitle = document.getElementById("modal-title");
 const modalDesc = document.getElementById("modal-desc");
 const startBtn = document.getElementById("start-btn");
 
-let audioCtx = null;
+// 1. Состояние звука и слушатели
+let isMuted = false;
+
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get("muted") === "true") {
+  isMuted = true;
+}
+
+window.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SET_MUTED") {
+    isMuted = event.data.muted;
+  }
+});
+
+// 2. Web Audio API
+var audioCtx = audioCtx || null;
 
 function initAudio() {
   if (!audioCtx) {
@@ -35,7 +50,8 @@ function initAudio() {
 }
 
 function playSound(type) {
-  if (!audioCtx) return;
+  if (isMuted || !audioCtx) return;
+
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
   osc.connect(gain);
@@ -69,6 +85,7 @@ function playSound(type) {
   }
 }
 
+// 3. Перемешивание и генерация поля
 function fisherYatesShuffle(array) {
   const result = [...array];
   for (let i = result.length - 1; i > 0; i--) {

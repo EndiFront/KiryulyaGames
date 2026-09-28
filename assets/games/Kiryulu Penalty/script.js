@@ -26,8 +26,22 @@ const btnLeft = document.getElementById("btn-left");
 const btnRight = document.getElementById("btn-right");
 const dots = document.querySelectorAll(".dot");
 
-// Web Audio API синтезатор
-let audioCtx = null;
+// 1. Состояние звука и слушатели
+let isMuted = false;
+
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get("muted") === "true") {
+  isMuted = true;
+}
+
+window.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SET_MUTED") {
+    isMuted = event.data.muted;
+  }
+});
+
+// 2. Web Audio API синтезатор
+var audioCtx = audioCtx || null;
 
 function initAudio() {
   if (!audioCtx) {
@@ -40,7 +54,7 @@ function initAudio() {
 
 // Звук удара по мячу
 function playKickSound() {
-  if (!audioCtx) return;
+  if (isMuted || !audioCtx) return;
   const now = audioCtx.currentTime;
 
   const osc = audioCtx.createOscillator();
@@ -62,7 +76,7 @@ function playKickSound() {
 
 // Звук гола (двойной победный тон)
 function playGoalSound() {
-  if (!audioCtx) return;
+  if (isMuted || !audioCtx) return;
   const now = audioCtx.currentTime;
 
   const playNote = (freq, startTime, duration) => {
@@ -88,7 +102,7 @@ function playGoalSound() {
 
 // Звук сейва (глухой шлепок)
 function playSaveSound() {
-  if (!audioCtx) return;
+  if (isMuted || !audioCtx) return;
   const now = audioCtx.currentTime;
 
   const osc = audioCtx.createOscillator();

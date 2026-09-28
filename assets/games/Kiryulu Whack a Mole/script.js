@@ -15,6 +15,27 @@ const scoreEl = document.getElementById("score");
 const highScoreEl = document.getElementById("high-score");
 const holeWrappers = document.querySelectorAll(".hole-wrapper");
 
+// Переменная состояния звука в самой игре
+let isMuted = false;
+
+// 1. Проверяем URL при старте
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get("muted") === "true") {
+  isMuted = true;
+}
+
+// 2. Слушаем переключение на лету из главного окна (шапки)
+window.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SET_MUTED") {
+    isMuted = event.data.muted;
+
+    // Если в игре играла фоновая музыка, глушим или заново запускаем её
+    if (window.bgMusic) {
+      window.bgMusic.muted = isMuted;
+    }
+  }
+});
+
 // Web Audio API генератор звуков
 let audioCtx = null;
 
@@ -25,7 +46,8 @@ function initAudio() {
 }
 
 function playSound(type) {
-  if (!audioCtx) return;
+  // Добавлена проверка состояния Mute
+  if (isMuted || !audioCtx) return;
 
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();

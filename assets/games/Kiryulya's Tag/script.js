@@ -28,7 +28,22 @@ const modalDesc = document.getElementById("modal-desc");
 const startBtn = document.getElementById("start-btn");
 const restartBtn = document.getElementById("restart-btn");
 
-let audioCtx = null;
+// 1. Состояние звука и слушатели
+let isMuted = false;
+
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get("muted") === "true") {
+  isMuted = true;
+}
+
+window.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SET_MUTED") {
+    isMuted = event.data.muted;
+  }
+});
+
+// 2. Web Audio API
+var audioCtx = audioCtx || null;
 
 function initAudio() {
   if (!audioCtx) {
@@ -37,7 +52,8 @@ function initAudio() {
 }
 
 function playSlideSound() {
-  if (!audioCtx) return;
+  if (isMuted || !audioCtx) return;
+
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
   osc.connect(gain);

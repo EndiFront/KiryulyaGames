@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="icon" href="./assets/img/logo.png">
+    <link rel="icon" href="./assets/img/logo.png" />
     <title>Кирюля Games</title>
   </head>
   <body>
     <div class="app-container">
       <div class="splash-screen" id="splashScreen">
         <div class="splash-logo">
-          <img src="./assets/img/logo.png" alt="">
+          <img src="./assets/img/logo.png" alt="" />
         </div>
         <div class="splash-title">Кирюля Games</div>
         <div class="splash-subtitle">Загрузка мини-игр...</div>
@@ -19,7 +19,20 @@
           <div class="progress-bar-fill" id="progressBar"></div>
         </div>
       </div>
-
+      <header class="header">
+        <div class="header-logo">
+          <img src="./assets/img/logo.png" alt="Кирюля Games Logo" />
+          <span class="header-title">Кирюля Games</span>
+        </div>
+        <button
+          id="soundToggleBtn"
+          class="btn-icon"
+          onclick="toggleMute()"
+          aria-label="Переключить звук"
+        >
+          🔊
+        </button>
+      </header>
       <main class="games-grid" id="gamesGrid"></main>
     </div>
 

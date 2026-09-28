@@ -96,6 +96,7 @@ body {
   position: relative;
   box-sizing: border-box;
   background-color: #1e293b;
+  container-type: inline-size; /* Позволяет дочерним элементам ориентироваться на размер этой ячейки */
 }
 
 /* Отрисовка ровных стенок без слома сетки */
@@ -127,7 +128,8 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 14px;
+  font-size: 65cqi; /* Размер подстраивается под ширину ячейки */
+  line-height: 1;
 }
 
 .player-token {

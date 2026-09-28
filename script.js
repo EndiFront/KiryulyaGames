@@ -70,30 +70,36 @@ const games = [
   },
 ];
 
-function renderCards() {
-  const grid = document.getElementById("gamesGrid");
-  grid.innerHTML = games
-    .map(
-      (game) => `
-        <div class="game-card ${game.bgClass}" onclick="openGame(${game.id})">
-          ${game.cover ? `<img src="${game.cover}" class="game-cover" alt="${game.title}">` : ""}
-          <div class="game-card-content">
-            <div>
-              ${game.tag ? `<span class="badge ${game.tagColor}">${game.tag}</span>` : ""}
-            </div>
-            ${!game.cover ? `<div class="game-icon">${game.icon}</div>` : "<div></div>"}
-            <div class="game-title">${game.title}</div>
-          </div>
-        </div>
-      `,
-    )
-    .join("");
+let isMuted = localStorage.getItem("gamesMuted") === "true";
+
+function updateMuteButtonUI() {
+  const btn = document.getElementById("soundToggleBtn");
+  if (!btn) return;
+  btn.textContent = isMuted ? "🔇" : "🔊";
+  btn.classList.toggle("muted", isMuted);
+}
+
+function sendMuteToIframe() {
+  const iframe = document.getElementById("gameIframe");
+  if (iframe && iframe.contentWindow) {
+    iframe.contentWindow.postMessage(
+      { type: "SET_MUTED", muted: isMuted },
+      "*"
+    );
+  }
+}
+
+function toggleMute() {
+  isMuted = !isMuted;
+  localStorage.setItem("gamesMuted", isMuted);
+  updateMuteButtonUI();
+  sendMuteToIframe();
 }
 
 function isMobileDevice() {
   return (
     /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-      navigator.userAgent,
+      navigator.userAgent
     ) || window.innerWidth <= 768
   );
 }
@@ -108,9 +114,16 @@ function openGame(id) {
   const iframe = document.getElementById("gameIframe");
   const overlay = document.getElementById("gameOverlay");
 
-  iframe.src = game.path;
-  overlay.classList.add("active");
+  // Передаем параметр muted через GET-запрос
+  const separator = game.path.includes("?") ? "&" : "?";
+  iframe.src = `${game.path}${separator}muted=${isMuted}`;
 
+  // Повторно дублируем статус через postMessage сразу после загрузки DOM фрейма
+  iframe.onload = () => {
+    sendMuteToIframe();
+  };
+
+  overlay.classList.add("active");
   document.body.style.overflow = "hidden";
 
   if (isMobileDevice() && overlay.requestFullscreen) {
@@ -129,6 +142,7 @@ function closeGame() {
   const iframe = document.getElementById("gameIframe");
   const overlay = document.getElementById("gameOverlay");
 
+  iframe.onload = null;
   iframe.src = "";
   overlay.classList.remove("active");
   document.body.style.overflow = "";
@@ -142,17 +156,44 @@ function closeGame() {
   }
 }
 
+function renderCards() {
+  const grid = document.getElementById("gamesGrid");
+  if (!grid) return;
+
+  grid.innerHTML = games
+    .map(
+      (game) => `
+        <div class="game-card ${game.bgClass}" onclick="openGame(${game.id})">
+          ${game.cover ? `<img src="${game.cover}" class="game-cover" alt="${game.title}">` : ""}
+          <div class="game-card-content">
+            <div>
+              ${game.tag ? `<span class="badge ${game.tagColor}">${game.tag}</span>` : ""}
+            </div>
+            ${!game.cover ? `<div class="game-icon">${game.icon || ""}</div>` : "<div></div>"}
+            <div class="game-title">${game.title}</div>
+          </div>
+        </div>
+      `
+    )
+    .join("");
+}
+
 window.addEventListener("DOMContentLoaded", () => {
   renderCards();
+  updateMuteButtonUI();
 
   const progressBar = document.getElementById("progressBar");
   const splashScreen = document.getElementById("splashScreen");
 
-  setTimeout(() => {
-    progressBar.style.width = "100%";
-  }, 50);
+  if (progressBar) {
+    setTimeout(() => {
+      progressBar.style.width = "100%";
+    }, 50);
+  }
 
-  setTimeout(() => {
-    splashScreen.classList.add("hidden");
-  }, 1300);
+  if (splashScreen) {
+    setTimeout(() => {
+      splashScreen.classList.add("hidden");
+    }, 1300);
+  }
 });
