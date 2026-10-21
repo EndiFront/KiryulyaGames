@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Музыкалшьный Кирюля</title>
+  </head>
+  <body>
+    <div id="container">
+      <div id="simon">
+        <div id="gameBoard"></div>
+        <div class="btn" id="a">
+          <img src="./assets/лицо 4.png" alt="">
+        </div>
+        <div class="btn" id="b">
+          <img src="./assets/лицо 1.png" alt="">
+        </div>
+        <div class="btn" id="c">
+          <img src="./assets/лицо 3.png" alt="">
+        </div>
+        <div class="btn" id="d">
+          <img src="./assets/лицо 2.png" alt="">
+        </div>
+        <div id="countContainer"></div>
+        <div id="count">0</div>
+        <div id="start">
+          Начать <br />
+          игру
+        </div>
+        <div id="fail">
+          Игра окончена! <br />
+          заново?
+        </div>
+        <div id="win">Поздравляю!<br />Ты Выйграл!<br />Начать Заново</div>
+      </div>
+    </div>
+
+    <audio id="sound"><source id="beep" /></audio>
+    <audio
+      id="loser"
+      src="http://www.orangefreesounds.com/wp-content/uploads/2016/02/Wha-wha-wha-sound-effect.mp3"
+      preload="auto"
+    ></audio>
+    <audio
+      id="winner"
+      src="http://www.orangefreesounds.com/wp-content/uploads/2015/11/Crowd-cheering.mp3"
+      preload="auto"
+    ></audio>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

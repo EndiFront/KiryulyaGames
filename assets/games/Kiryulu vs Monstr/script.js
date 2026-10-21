@@ -1646,6 +1646,19 @@ window.addEventListener("pagehide", () => {
   saveGameState();
 });
 
+let isMuted = false;
+
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get("muted") === "true") {
+  isMuted = true;
+}
+
+window.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SET_MUTED") {
+    isMuted = event.data.muted;
+  }
+});
+
 // --- ФИНАЛЬНАЯ ИНИЦИАЛИЗАЦИЯ ---
 initSDK();
 checkOrientation();

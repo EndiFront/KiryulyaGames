@@ -92,7 +92,7 @@ body {
 
 /* Загрузочный экран */
 .splash-screen {
-  position: absolute;
+  position: fixed;
   inset: 0;
   background-color: #020617;
   z-index: 50;

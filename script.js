@@ -1,5 +1,35 @@
 const games = [
   {
+    id: 9,
+    title: "Музыкальный Кирюля",
+    tagColor: "badge-blue",
+    tag: "НОВИНКА",
+    bgClass: "bg-rose",
+    cover: "assets/img/Musikalischer Kirulja.png",
+    path: "assets/games/Musikalischer Kirulja/index.html",
+    orientation: "portrait",
+  },
+  {
+    id: 10,
+    title: "Ход Кирюлей",
+    tagColor: "badge-purple",
+    tag: "НОВИНКА",
+    bgClass: "bg-rose",
+    cover: "assets/img/Kiryulya’s chess.png",
+    path: "assets/games/Kiryulya’s chess/index.html",
+    orientation: "portrait",
+  },
+  {
+    id: 3,
+    title: "Кирюля против монстров",
+    tagColor: "badge-emerald",
+    bgClass: "bg-teal",
+    tag: "ДОСТУПНА",
+    cover: "assets/img/Kiryulu vs Monstr.png",
+    path: "assets/games/Kiryulu vs Monstr/index.html",
+    orientation: "landscape",
+  },
+  {
     id: 1,
     title: "Поймай Кирюля",
     tagColor: "badge-red",
@@ -16,16 +46,6 @@ const games = [
     cover: "assets/img/What Kiryalya's are you.png",
     path: "assets/games/What Kiryalya's are you/index.html",
     orientation: "portrait",
-  },
-  {
-    id: 3,
-    title: "Кирюля против монстров",
-    tagColor: "badge-emerald",
-    bgClass: "bg-teal",
-    tag: "На доработке",
-    cover: "assets/img/Kiryulu vs Monstr.png",
-    path: "",
-    orientation: "landscape",
   },
   {
     id: 4,
@@ -84,7 +104,7 @@ function sendMuteToIframe() {
   if (iframe && iframe.contentWindow) {
     iframe.contentWindow.postMessage(
       { type: "SET_MUTED", muted: isMuted },
-      "*"
+      "*",
     );
   }
 }
@@ -99,7 +119,7 @@ function toggleMute() {
 function isMobileDevice() {
   return (
     /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-      navigator.userAgent
+      navigator.userAgent,
     ) || window.innerWidth <= 768
   );
 }
@@ -173,7 +193,7 @@ function renderCards() {
             <div class="game-title">${game.title}</div>
           </div>
         </div>
-      `
+      `,
     )
     .join("");
 }
